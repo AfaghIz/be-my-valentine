@@ -1,0 +1,52 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000000;
+  font-family: sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  text-align: center;
+  width: 100%;
+}
+
+.flower {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 250px;
+  image-rendering: pixelated;
+  z-index: 0;
+  background-image: none;
+}
+
+h1 {
+  position: relative;
+  z-index: 1;
+  color: aliceblue;
+}
+
+.buttons {
+  position: relative;
+  z-index: 1;
+  margin-top: 20px;
+}
+
+button {
+  padding: 12px 24px;
+  margin: 10px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#Nbtn {
+  position: absolute;
+}
