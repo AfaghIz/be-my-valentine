@@ -1,6 +1,7 @@
 const flower = document.getElementById("flower")
 const Ybtn = document.getElementById("Ybtn")
 const Nbtn = document.getElementById("Nbtn");
+const popup = document.getElementById("noPopup");
 
 const frames = [
   "images/1.png",
@@ -23,22 +24,32 @@ Ybtn.addEventListener("click", () => {
     } else {
       clearInterval(bloom);
     }
-  }, 200); //bloom speed
+  }, 400); //bloom speed
 });
 
+let scale = 1;
 
-function moveButton() {
-  const rect = Nbtn.getBoundingClientRect();
+Ybtn.addEventListener("click", () => {
+  title.textContent = "I love you <3";
+  const song = document.getElementById("song");
+  song.play();
+  scale = 1;
+  Ybtn.style.transform = "scale(1)";
+});
 
-  const maxX = window.innerWidth - rect.width;
-  const maxY = window.innerHeight - rect.height;
-
-  const newX = Math.random() * maxX;
-  const newY = Math.random() * maxY;
-
-  Nbtn.style.left = newX + "px";
-  Nbtn.style.top = newY + "px";
+function growYes() {
+  scale += 0.5;
+  Ybtn.style.transform = `scale(${scale})`;
 }
 
-Nbtn.addEventListener("mouseover", moveButton);
-Nbtn.addEventListener("touchstart", moveButton);
+Nbtn.addEventListener("click", () => {
+
+  popup.style.opacity = 1;
+
+  setTimeout(() => {
+    popup.style.opacity = 0;
+  }, 1000);
+});
+
+Nbtn.addEventListener("mouseover", growYes);
+Nbtn.addEventListener("touchstart", growYes);
